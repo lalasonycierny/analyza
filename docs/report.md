@@ -4,23 +4,23 @@
 
 | Zdroj | od | do | hodín s dátami |
 |---|---|---|---|
-| vlaky_meskania | 2026-10-23 08:00 | 2026-11-30 18:00 | 700 |
-| vlaky_obsadenost | 2026-10-20 13:00 | 2026-11-01 14:00 | 243 |
-| doprava_BA | 2026-10-25 17:00 | 2026-11-30 11:00 | 609 |
+| vlaky_meskania | 2026-10-23 08:00 | 2026-12-02 01:00 | 731 |
+| vlaky_obsadenost | 2026-10-20 13:00 | 2026-12-01 13:00 | 846 |
+| doprava_BA | 2026-10-25 17:00 | 2026-12-01 16:00 | 611 |
 | mhd_BA | 2026-10-25 05:00 | 2026-10-27 20:00 | 51 |
 
-Hodín, kde sú naraz vlaky (meškania), obsadenosť aj doprava: **45**.
+Hodín, kde sú naraz vlaky (meškania), obsadenosť aj doprava: **409**.
 
 ## Čistenie dát
 
-- meskania: riadkov v subore: 117022
-- meskania: agregovane riadky (vyhodene): 21190
-- meskania: riadky, kde sa povodne Meskanie_Minuty lisilo od textu: 17455
+- meskania: riadkov v subore: 123745
+- meskania: agregovane riadky (vyhodene): 22110
+- meskania: riadky, kde sa povodne Meskanie_Minuty lisilo od textu: 18631
 - meskania: riadky vyhodene pre zmenu casu (DST): 80
-- obsadenost: riadkov v subore: 14577
+- obsadenost: riadkov v subore: 75216
 - obsadenost: riadky vyhodene pre zmenu casu (DST): 77
-- doprava: riadkov flow.csv: 5598
-- doprava: riadkov incidents.csv: 21503
+- doprava: riadkov flow.csv: 5616
+- doprava: riadkov incidents.csv: 21625
 - mhd: riadkov v daily_hour.csv: 51
 - mhd: riadky vyhodene pre zmenu casu (DST): 0
 
@@ -30,21 +30,21 @@ Zobrazené sú dvojice s aspoň 12 spoločnými hodinami. `rho` = Spearmanova ko
 
 | A | B | n | rho | q | rho bez denného rytmu | q |
 |---|---|---|---|---|---|---|
-| vlaky: priemer meskania (strop 180) [min] | MHD: % spojov nacas | 45 | -0.77 | 0.000 | -0.06 | 0.924 |
-| doprava: sucet zdrzania z incidentov [s] | MHD: priemerne meskanie [min] | 37 | -0.65 | 0.000 | -0.04 | 0.956 |
-| vlaky: priemer meskania (strop 180) [min] | MHD: % spojov s meskanim >=5 min | 45 | 0.64 | 0.000 | 0.09 | 0.812 |
-| doprava: sucet zdrzania z incidentov [s] | MHD: % spojov s meskanim >=5 min | 37 | -0.64 | 0.000 | 0.01 | 0.996 |
-| vlaky: priemer meskania (strop 180) [min] | MHD: priemerne meskanie [min] | 45 | 0.64 | 0.000 | 0.07 | 0.870 |
-| vlaky: median meskania [min] | MHD: % spojov nacas | 45 | -0.55 | 0.000 | -0.33 | 0.086 |
-| doprava: pocet kolon | MHD: priemerne meskanie [min] | 37 | -0.54 | 0.001 | -0.04 | 0.956 |
-| doprava: sucet zdrzania z kolon [s] | MHD: priemerne meskanie [min] | 37 | -0.54 | 0.001 | -0.02 | 0.979 |
-| doprava: sucet zdrzania z kolon [s] | MHD: % spojov s meskanim >=5 min | 37 | -0.53 | 0.002 | 0.03 | 0.956 |
-| doprava: pocet kolon | MHD: % spojov s meskanim >=5 min | 37 | -0.53 | 0.002 | 0.00 | 0.997 |
-| vlaky: priemer meskania (strop 180) [min] | doprava: pocet kolon | 450 | -0.50 | 0.000 | 0.11 | 0.056 |
-| vlaky: priemer meskania (strop 180) [min] | doprava: sucet zdrzania z kolon [s] | 450 | -0.49 | 0.000 | 0.13 | 0.028 |
-| vozne: priemerna obsadenost [%] | doprava: podiel pomalych bodov [%] | 141 | 0.48 | 0.000 | 0.29 | 0.007 |
-| vozne: podiel vozov >=80 % obsadenych [%] | doprava: podiel pomalych bodov [%] | 141 | 0.48 | 0.000 | 0.32 | 0.005 |
-| vlaky: priemer meskania (strop 180) [min] | doprava: sucet zdrzania z incidentov [s] | 450 | -0.48 | 0.000 | 0.13 | 0.024 |
+| vlaky: priemer meskania (strop 180) [min] | MHD: % spojov nacas | 45 | -0.77 | 0.000 | -0.05 | 0.924 |
+| doprava: sucet zdrzania z incidentov [s] | MHD: priemerne meskanie [min] | 37 | -0.65 | 0.000 | -0.04 | 0.942 |
+| vlaky: priemer meskania (strop 180) [min] | MHD: % spojov s meskanim >=5 min | 45 | 0.64 | 0.000 | 0.10 | 0.871 |
+| doprava: sucet zdrzania z incidentov [s] | MHD: % spojov s meskanim >=5 min | 37 | -0.64 | 0.000 | 0.01 | 0.984 |
+| vlaky: priemer meskania (strop 180) [min] | MHD: priemerne meskanie [min] | 45 | 0.64 | 0.000 | 0.08 | 0.915 |
+| vlaky: median meskania [min] | MHD: % spojov nacas | 45 | -0.55 | 0.000 | -0.31 | 0.125 |
+| doprava: pocet kolon | MHD: priemerne meskanie [min] | 37 | -0.54 | 0.001 | -0.04 | 0.942 |
+| doprava: sucet zdrzania z kolon [s] | MHD: priemerne meskanie [min] | 37 | -0.54 | 0.001 | -0.02 | 0.964 |
+| doprava: sucet zdrzania z kolon [s] | MHD: % spojov s meskanim >=5 min | 37 | -0.53 | 0.001 | 0.03 | 0.955 |
+| doprava: pocet kolon | MHD: % spojov s meskanim >=5 min | 37 | -0.53 | 0.001 | 0.00 | 0.985 |
+| vozne: priemerna obsadenost [%] | MHD: % spojov s meskanim >=5 min | 39 | -0.52 | 0.001 | 0.17 | 0.625 |
+| vozne: priemerna obsadenost [%] | MHD: % spojov nacas | 39 | 0.51 | 0.002 | 0.09 | 0.907 |
+| vozne: priemerna obsadenost [%] | MHD: priemerne meskanie [min] | 39 | -0.50 | 0.002 | 0.19 | 0.578 |
+| vlaky: priemer meskania (strop 180) [min] | doprava: pocet kolon | 452 | -0.50 | 0.000 | 0.11 | 0.055 |
+| vlaky: priemer meskania (strop 180) [min] | doprava: sucet zdrzania z kolon [s] | 452 | -0.48 | 0.000 | 0.13 | 0.027 |
 
 ## Oneskorené vzťahy (lag)
 
@@ -52,12 +52,12 @@ Kladný lag = hodnota X spred *lag* hodín sa porovnáva s Y teraz. Zobrazený j
 
 | X predchádza | Y nasleduje | najlepší lag [h] | n | rho | rho (surové) |
 |---|---|---|---|---|---|
-| doprava: cas prejazdu / volny cas | vlaky: median meskania [min] | 3 | 448 | 0.13 | 0.09 |
-| doprava: podiel pomalych bodov [%] | vlaky: podiel s meskanim >=15 min [%] | 2 | 449 | 0.20 | 0.37 |
-| doprava: sucet zdrzania z kolon [s] | vlaky: median meskania [min] | 3 | 448 | 0.17 | 0.06 |
-| vozne: priemerna obsadenost [%] | vlaky: median meskania [min] | 0 | 99 | 0.12 | -0.08 |
+| doprava: cas prejazdu / volny cas | vlaky: median meskania [min] | 3 | 450 | 0.13 | 0.09 |
+| doprava: podiel pomalych bodov [%] | vlaky: podiel s meskanim >=15 min [%] | 2 | 451 | 0.20 | 0.37 |
+| doprava: sucet zdrzania z kolon [s] | vlaky: median meskania [min] | 3 | 450 | 0.17 | 0.06 |
+| vozne: priemerna obsadenost [%] | vlaky: median meskania [min] | 2 | 657 | -0.09 | -0.19 |
 | doprava: cas prejazdu / volny cas | MHD: priemerne meskanie [min] | -3 | 40 | 0.16 | -0.36 |
-| MHD: priemerne meskanie [min] | vlaky: median meskania [min] | -3 | 47 | 0.31 | 0.41 |
+| MHD: priemerne meskanie [min] | vlaky: median meskania [min] | -3 | 47 | 0.29 | 0.41 |
 
 ## Na čo si dať pozor
 
