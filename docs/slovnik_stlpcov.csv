@@ -1,0 +1,28 @@
+﻿stlpec,nazov,zdroj,jednotka,popis
+delay_median,Vlaky: medián meškania [min],Vlaky – meškania,min,Medián meškania všetkých sledovaných vlakov v danej hodine.
+delay_mean_cap180,"Vlaky: priemer meškania, strop 180 [min]",Vlaky – meškania,min,"Priemer meškania, kde sa meškanie nad 180 minút zarátava ako 180."
+delay_share_ge15,Vlaky: podiel s meškaním ≥15 min [%],Vlaky – meškania,p. b.,Podiel pozorovaní vlakov s meškaním aspoň 15 minút.
+delay_long_median,"Diaľkové vlaky (Ex, EC, IC, R): medián meškania [min]",Vlaky – meškania,min,"Medián meškania len pre Ex, EC, IC, R, RJ, EN."
+delay_os_median,"Regionálne vlaky (Os, Sp, Zr, REx): medián meškania [min]",Vlaky – meškania,min,Medián meškania pre ostatné (regionálne) vlaky.
+delay_corridor_median,Vlaky z grafov obsadenosti: medián meškania [min],Vlaky – meškania,min,"Medián meškania len pre vlaky, ktoré sú aj v dátach obsadenosti (Ex 603 – 653)."
+delay_ba_median,Vlaky pri bratislavských staniciach: medián meškania [min],Vlaky – meškania,min,"Medián meškania z pozorovaní, kde je poloha vlaku v Bratislave."
+occ_mean,Vozne: priemerná obsadenosť [%],Vlaky – obsadenosť,%,"Odhad: (najväčší počet voľných miest − aktuálne voľné) ÷ najväčší počet. Ide o stav rezervácií, nie o jazdu."
+occ_share_ge80,Vozne: podiel ≥80 % obsadených [%],Vlaky – obsadenosť,p. b.,Podiel vozňov s odhadovanou obsadenosťou aspoň 80 %.
+traffic_tt_ratio,Doprava: čas prejazdu ÷ voľný čas [×],Doprava BA,×,"Priemer cez 9 bodov mesta; 1,0 = voľná cesta, 1,5 = o polovicu dlhšie."
+traffic_speed_ratio,Doprava: rýchlosť ÷ voľná rýchlosť [×],Doprava BA,×,Priemer cez 9 bodov mesta; nižšie = pomalšia doprava.
+traffic_slow_pct,"Doprava: podiel bodov s časom ≥1,25× [%]",Doprava BA,p. b.,"Podiel zo 9 bodov mesta, kde je čas prejazdu aspoň o 25 % dlhší ako pri voľnej ceste."
+inc_delay_s,Doprava: súčet zdržania z incidentov [s],Doprava BA,s,"Súčet zdržania všetkých aktívnych incidentov (nehody, kolóny, uzávierky)."
+jam_delay_s,Doprava: súčet zdržania z kolón [s],Doprava BA,s,Súčet zdržania z incidentov typu kolóna.
+n_jams,Doprava: počet kolón,Doprava BA,ks,Počet aktívnych kolón.
+jam_len_km,Doprava: celková dĺžka kolón [km],Doprava BA,km,Súčet dĺžok aktívnych kolón.
+n_road_closed,Doprava: počet uzávierok ciest,Doprava BA,ks,Počet aktívnych úplných uzávierok.
+n_lane_closed,Doprava: počet uzavretých pruhov,Doprava BA,ks,Počet aktívnych uzávierok pruhov.
+mhd_delay_min,MHD: priemerné meškanie [min],MHD BA,min,Priemerné meškanie spojov MHD v danej hodine.
+mhd_pct_on_time,MHD: podiel spojov načas [%],MHD BA,p. b.,Podiel pozorovaní načas.
+mhd_pct_5plus,MHD: podiel s meškaním ≥5 min [%],MHD BA,p. b.,Podiel pozorovaní s meškaním aspoň 5 minút.
+mhd_vehicles,MHD: priemerný počet vozidiel v prevádzke,MHD BA,ks,Priemerný počet vozidiel v službe.
+precip_mm,Počasie: zrážky [mm/h],Počasie BA,mm,Hodinový úhrn zrážok (Open-Meteo).
+precip_3h_mm,Počasie: zrážky za posledné 3 hodiny [mm],Počasie BA,mm,Kĺzavý súčet zrážok za 3 hodiny.
+snow_cm,Počasie: sneženie [cm/h],Počasie BA,cm,Hodinový prírastok snehu.
+wind_gust_kmh,Počasie: nárazy vetra [km/h],Počasie BA,km/h,Maximálne nárazy vetra v 10 m.
+temp_c,Počasie: teplota [°C],Počasie BA,°C,Teplota vzduchu v 2 m.

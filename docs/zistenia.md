@@ -1,0 +1,11 @@
+- Nepreukázané: Keď je „čas prejazdu ÷ voľný“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „meškanie vlakov (medián)“ je v priemere o 1,81 min vyššie (95 % interval [-0,90; 4,44], n = 113 / 114).
+- Nepreukázané: Keď je „čas prejazdu ÷ voľný“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „meškanie v Bratislave“ je v priemere o 0,78 min vyššie (95 % interval [-4,81; 6,57], n = 75 / 75).
+- Nepreukázané: Keď je „pomalé body mesta“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „vlaky s meškaním ≥15 min“ je v priemere o 0,96 p. b. vyššie (95 % interval [-1,17; 3,08], n = 114 / 122).
+- **Preukázateľné:** Keď je „obsadenosť vozňov“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „vlaky trate BA–KE/VR“ je v priemere o -3,43 min nižšie (95 % interval [-5,98; -1,01], n = 179 / 179).
+- Nepreukázané: Keď je „čas prejazdu ÷ voľný“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „meškanie MHD“ je v priemere o -0,00 min nižšie (95 % interval [-0,30; 0,29], n = 14 / 10).
+- Nepreukázané: Keď je „zrážky“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „čas prejazdu ÷ voľný“ je v priemere o 0,00 × vyššie (95 % interval [-0,00; 0,01], n = 156 / 168).
+- Nepreukázané: Keď je „zrážky“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „meškanie vlakov (medián)“ je v priemere o -2,83 min nižšie (95 % interval [-8,39; 1,79], n = 203 / 207).
+- **Preukázateľné:** Keď je „nárazy vetra“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „meškanie vlakov (medián)“ je v priemere o 3,20 min vyššie (95 % interval [0,79; 5,87], n = 193 / 194).
+- Nepreukázané: Keď je „sneženie“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného rytmu), „čas prejazdu ÷ voľný“ je v priemere o 0,00 × vyššie (95 % interval [-0,00; 0,01], n = 323 / 180).
+- Vlak × deň (n = 651): obsadenosť pred odchodom a najväčšie meškanie vlaku majú Spearmanovo ρ = -0,05 (p = 0,177).
+- Hodín, kde sú naraz vlaky, obsadenosť aj doprava: 410. Počasie: Open-Meteo (archív + predpoveď).

@@ -1,0 +1,19 @@
+{
+  "generated_utc": "2026-12-03 20:10",
+  "data_from_utc": "2026-10-20 00:00:00+00:00",
+  "data_to_utc": "2026-12-03 23:00:00+00:00",
+  "hours_total": 1080,
+  "days": 46,
+  "hours_with_trains_occupancy_traffic": 410,
+  "weather": "Open-Meteo (archív + predpoveď)",
+  "charts": [
+    "korelacie_vlaky.png",
+    "korelacie_vlaky_surove.png",
+    "korelacie_pocasie.png",
+    "typicky_den.png",
+    "pokrytie.png",
+    "casove_rady.png",
+    "mapa_bodov.png",
+    "vlaky_den.png"
+  ]
+}
