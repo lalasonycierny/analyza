@@ -3,73 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analýza: vlaky, doprava a MHD</title>
+<title>Analýza: vlaky, doprava, MHD a počasie</title>
 <style>
-  :root { --bg:#ffffff; --fg:#1b1f23; --muted:#5b6570; --line:#d9dee3; --card:#f6f8fa; --link:#0b5fff; }
+  :root { --bg:#ffffff; --fg:#1b1f23; --muted:#5b6570; --line:#d9dee3; --card:#f6f8fa; --link:#0b5fff; --ok:#1a7f37; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#14181c; --fg:#e6eaee; --muted:#9aa5b1; --line:#2c343c; --card:#1c2228; --link:#6ea2ff; }
+    :root { --bg:#14181c; --fg:#e6eaee; --muted:#9aa5b1; --line:#2c343c; --card:#1c2228; --link:#6ea2ff; --ok:#56d364; }
   }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg);
          font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
   h1 { font-size: 1.6rem; margin: 0 0 4px; }
-  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
-  p.sub { color: var(--muted); margin: 0 0 16px; }
+  h2 { font-size: 1.2rem; margin: 36px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  p.sub, .meta { color: var(--muted); margin: 0 0 12px; font-size:.92rem; }
   a { color: var(--link); }
-  img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-  .files { display:flex; flex-wrap:wrap; gap:8px; }
-  .files a { padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card);
+  figure { margin: 12px 0 20px; }
+  figure img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  figcaption { color: var(--muted); font-size: .88rem; margin-top: 4px; }
+  .files, .repos { display:flex; flex-wrap:wrap; gap:8px; }
+  .files a, .repos a { padding:6px 12px; border:1px solid var(--line); border-radius:999px; background:var(--card);
              text-decoration:none; font-size:.9rem; }
   .scroll { overflow-x:auto; }
-  #report table { border-collapse: collapse; font-size: .85rem; margin: 8px 0; }
-  #report th, #report td { border:1px solid var(--line); padding:4px 8px; text-align:left; }
-  #report th { background: var(--card); }
+  table { border-collapse: collapse; font-size: .85rem; margin: 8px 0; }
+  th, td { border:1px solid var(--line); padding:4px 8px; text-align:left; vertical-align:top; }
+  th { background: var(--card); }
   #report h1 { display:none; }
-  #report code { background: var(--card); padding: 1px 4px; border-radius: 4px; }
-  .note { background: var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; font-size:.9rem; }
+  #report h2 { font-size:1.05rem; border:0; margin-top:24px; }
+  code { background: var(--card); padding: 1px 4px; border-radius: 4px; }
+  .note { background: var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; font-size:.9rem; margin:12px 0; }
+  #findings ul { padding-left: 20px; }
+  #findings li { margin: 6px 0; }
+  details { margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Analýza: vlaky, doprava a MHD</h1>
-  <p class="sub">Zjednotené dáta z repozitárov idos-meskanie, idos-grafy, ba-livetraffic a mhd-stats. Prepočítava sa automaticky každý deň.</p>
+  <h1>Analýza: vlaky, doprava, MHD a počasie</h1>
+  <p class="sub">Zjednotené dáta z repozitárov idos-meskanie, idos-grafy, ba-livetraffic a mhd-stats, doplnené o počasie (Open-Meteo) a kalendár sviatkov. Prepočítava sa automaticky každý deň.</p>
+  <p class="meta" id="meta">Načítavam…</p>
 
-  <div class="note">Dáta sa prekrývajú len niekoľko dní, takže ide o prieskumné zistenia, nie o dôkaz. Korelácia nie je príčinnosť.</div>
+  <div class="note">Ide o prieskumné zistenia, nie o dôkaz príčinnosti. Všetky vzťahy sú počítané po odstránení denného rytmu (hodina dňa, pracovný deň/víkend/sviatok) a týždenného trendu, aby sa nezamieňali bežné výkyvy za súvislosti.</div>
+
+  <h2>Hlavné zistenia</h2>
+  <div id="findings" class="scroll"><p>Načítavam…</p></div>
 
   <h2>Súbory na stiahnutie</h2>
   <div class="files">
-    <a href="zjednotene_hodinove.csv">zjednotené hodinové dáta (CSV)</a>
-    <a href="korelacie.csv">korelácie (CSV)</a>
-    <a href="korelacie_lag.csv">oneskorené korelácie (CSV)</a>
+    <a href="zjednotene_hodinove.csv">zjednotené hodinové dáta</a>
+    <a href="vlaky_den.csv">vlak × deň (obsadenosť + meškanie)</a>
+    <a href="korelacie.csv">korelácie</a>
+    <a href="korelacie_lag.csv">oneskorené korelácie</a>
+    <a href="korelacie_body.csv">korelácie podľa bodov mesta</a>
+    <a href="velkost_efektu.csv">veľkosť efektu</a>
+    <a href="stabilita_tyzdne.csv">stabilita po týždňoch</a>
+    <a href="weather_ba.csv">počasie Bratislava</a>
+    <a href="slovnik_stlpcov.csv">slovník stĺpcov</a>
     <a href="report.md">report (Markdown)</a>
   </div>
 
-  <h2>Korelácie po odstránení denného rytmu</h2>
-  <p><img src="korelacie_bez_periodicity.png" alt="Korelácie po odstránení dennej periodicity"></p>
+  <h2>Pokrytie dát</h2>
+  <figure><a href="pokrytie.png"><img src="pokrytie.png" alt="Pokrytie dát" loading="lazy" onerror="this.closest('figure').style.display='none'"></a>
+    <figcaption>Koľko hodín denne má ktorý zdroj dáta. Medzery znamenajú, že zberač nebežal alebo sa dáta neuložili.</figcaption></figure>
 
-  <h2>Surové korelácie</h2>
-  <p><img src="korelacie_surove.png" alt="Surové korelácie"></p>
+  <h2>Typický deň</h2>
+  <figure><a href="typicky_den.png"><img src="typicky_den.png" alt="Typický deň" loading="lazy" onerror="this.closest('figure').style.display='none'"></a>
+    <figcaption>Priemerná hodnota podľa hodiny dňa, zvlášť pre pracovné dni a víkendy/sviatky.</figcaption></figure>
+
+  <h2>Vlaky vs. doprava, MHD a počasie</h2>
+  <figure><a href="korelacie_vlaky.png"><img src="korelacie_vlaky.png" alt="Korelácie vlakov" loading="lazy" onerror="this.closest('figure').style.display='none'"></a>
+    <figcaption>Po odstránení denného rytmu a týždenného trendu. Hviezdička = štatisticky významné aj po oprave na viacnásobné testovanie. Políčka s malým počtom spoločných hodín sa nefarbia.</figcaption></figure>
+  <details><summary>Surové korelácie (bez odstránenia rytmu – zavádzajúce)</summary>
+    <figure><a href="korelacie_vlaky_surove.png"><img src="korelacie_vlaky_surove.png" alt="Surové korelácie" loading="lazy" onerror="this.closest('figure').style.display='none'"></a>
+    <figcaption>Silné hodnoty tu väčšinou vznikajú len tým, že sa všetko mení podľa hodiny dňa.</figcaption></figure></details>
+
+  <h2>Doprava a MHD vs. počasie</h2>
+  <figure><a href="korelacie_pocasie.png"><img src="korelacie_pocasie.png" alt="Počasie" loading="lazy" onerror="this.closest('figure').style.display='none'"></a></figure>
+
+  <h2>Kde v meste to súvisí s meškaním</h2>
+  <figure><a href="mapa_bodov.png"><img src="mapa_bodov.png" alt="Mapa bodov" loading="lazy" onerror="this.closest('figure').style.display='none'"></a>
+    <figcaption>Deväť bodov mriežky okolo centra Bratislavy: priemerná zápcha a súvislosť s meškaním vlakov.</figcaption></figure>
+
+  <h2>Obsadenosť a meškanie toho istého vlaku</h2>
+  <figure><a href="vlaky_den.png"><img src="vlaky_den.png" alt="Vlak x den" loading="lazy" onerror="this.closest('figure').style.display='none'"></a>
+    <figcaption>Každý bod je jeden vlak v jeden deň (spojené podľa čísla vlaku).</figcaption></figure>
 
   <h2>Hodinové rady</h2>
-  <p><img src="casove_rady.png" alt="Hodinové rady"></p>
+  <figure><a href="casove_rady.png"><img src="casove_rady.png" alt="Hodinové rady" loading="lazy" onerror="this.closest('figure').style.display='none'"></a></figure>
 
   <h2>Report</h2>
   <div id="report" class="scroll"><p>Načítavam…</p></div>
+
+  <h2>Slovník stĺpcov</h2>
+  <div id="dict" class="scroll"><p>Načítavam…</p></div>
+
+  <h2>Zdroje dát</h2>
+  <div class="repos">
+    <a href="https://github.com/lalasonycierny/idos-meskanie">idos-meskanie</a>
+    <a href="https://github.com/lalasonycierny/idos-grafy">idos-grafy</a>
+    <a href="https://github.com/lalasonycierny/ba-livetraffic">ba-livetraffic</a>
+    <a href="https://github.com/lalasonycierny/mhd-stats">mhd-stats</a>
+    <a href="https://open-meteo.com/">Open-Meteo</a>
+    <a href="https://github.com/lalasonycierny/analyza">analyza (kód)</a>
+  </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
-  (function () {
-    var box = document.getElementById("report");
-    fetch("report.md", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (t) {
-        if (window.marked) { box.innerHTML = window.marked.parse(t); }
-        else { var pre = document.createElement("pre"); pre.textContent = t; box.replaceChildren(pre); }
-      })
-      .catch(function () { box.textContent = "Report sa zatiaľ nepodarilo načítať."; });
-  })();
+(function () {
+  function load(url, asJson) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return asJson ? r.json() : r.text();
+    });
+  }
+  function md(text) {
+    if (window.marked) return window.marked.parse(text);
+    var pre = document.createElement("pre"); pre.textContent = text; return pre.outerHTML;
+  }
+  function parseCsv(text) {
+    var rows = [], row = [], cell = "", q = false, i, c;
+    for (i = 0; i < text.length; i++) {
+      c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else { q = false; } }
+        else { cell += c; }
+      } else if (c === '"') { q = true; }
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; }
+      else if (c !== "\r") { cell += c; }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+  load("meta.json", true).then(function (m) {
+    document.getElementById("meta").textContent =
+      "Aktualizované: " + m.generated_utc + " UTC · dáta: " + m.days + " dní, " + m.hours_total +
+      " hodín · počasie: " + m.weather;
+  }).catch(function () { document.getElementById("meta").textContent = "Aktualizácia zatiaľ nie je k dispozícii."; });
+
+  load("zistenia.md").then(function (t) { document.getElementById("findings").innerHTML = md(t); })
+    .catch(function () { document.getElementById("findings").textContent = "Zistenia sa zatiaľ nepodarilo načítať."; });
+
+  load("report.md").then(function (t) { document.getElementById("report").innerHTML = md(t); })
+    .catch(function () { document.getElementById("report").textContent = "Report sa zatiaľ nepodarilo načítať."; });
+
+  load("slovnik_stlpcov.csv").then(function (t) {
+    var rows = parseCsv(t.replace(/^\uFEFF/, "")).filter(function (r) { return r.length > 1; });
+    var html = "<table><thead><tr>" + rows[0].map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>";
+    rows.slice(1).forEach(function (r) { html += "<tr>" + r.map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; });
+    document.getElementById("dict").innerHTML = html + "</tbody></table>";
+  }).catch(function () { document.getElementById("dict").textContent = "Slovník sa zatiaľ nepodarilo načítať."; });
+})();
 </script>
 </body>
 </html>
