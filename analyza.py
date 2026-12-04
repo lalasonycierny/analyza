@@ -292,6 +292,19 @@ def train_day_table(dl: pd.DataFrame, do: pd.DataFrame, days_off: set) -> pd.Dat
 
 def train_day_correlations(td: pd.DataFrame, min_n: int) -> pd.DataFrame:
     rows = []
+    # v ramci vlaku: odchylka od priemeru toho isteho vlaka (a typu dna) - odstrani, ze niektore vlaky su stale
+    # plnsie aj presnejsie
+    w = td.copy()
+    for c in ["occ_last", "delay_max", "delay_final"]:
+        w[c] = w[c] - w.groupby(["cislo", "is_off"])[c].transform("mean")
+    for y in ["delay_max", "delay_final"]:
+        s_ = w[["occ_last", y]].dropna()
+        if len(s_) >= min_n and s_["occ_last"].nunique() > 2 and s_[y].nunique() > 2:
+            rho, p = stats.spearmanr(s_["occ_last"], s_[y])
+        else:
+            rho, p = np.nan, np.nan
+        rows.append({"skupina": "v rámci toho istého vlaku (odchýlka od jeho priemeru)", "meskanie": y,
+                     "n_vlak_den": len(s_), "rho": rho, "p": p})
     for label, sub in [("všetky dni", td), ("pracovné dni", td[td["is_off"] == 0]),
                        ("víkendy a sviatky", td[td["is_off"] == 1])]:
         for y in ["delay_max", "delay_final"]:
@@ -439,14 +452,21 @@ def build_unified(parts: list, weather, tz: str, extra_off: set) -> pd.DataFrame
     uni.insert(1, "hod", loc.hour)
     uni.insert(2, "weekday", loc.dayofweek)
     uni.insert(3, "is_off", [int(d.weekday() >= 5 or d in off) for d in loc.date])
+    uni.insert(4, "week", loc.tz_localize(None).to_period("W").astype(str))
     return uni
 
 
 # --------------------------------------------------------------------------- statistika
 def resid_rhythm(uni: pd.DataFrame, cols) -> pd.DataFrame:
-    """Hodnota minus priemer pre danu hodinu dna a typ dna (pracovny / volno)."""
+    """Hodnota minus priemer pre danu hodinu dna a typ dna (pracovny / volno), potom minus tyzdenny priemer
+    (odstrani pomale zmeny medzi tyzdnami, napr. dlhodobe uzavierky)."""
     keys = [uni["hod"], uni["is_off"]]
-    return pd.DataFrame({c: uni[c] - uni.groupby(keys)[c].transform("mean") for c in cols if c in uni})
+    out = {}
+    for c in cols:
+        if c in uni:
+            r = uni[c] - uni.groupby(keys)[c].transform("mean")
+            out[c] = r - r.groupby(uni["week"]).transform("mean")
+    return pd.DataFrame(out)
 
 
 def spearman(a: pd.Series, b: pd.Series, min_n: int):
@@ -529,7 +549,7 @@ def lag_correlations(uni: pd.DataFrame, rz: pd.DataFrame, min_n: int) -> pd.Data
     return pd.DataFrame(rows)
 
 
-def effect_sizes(rz: pd.DataFrame, min_group: int = 8, n_boot: int = 2000, seed: int = 42) -> pd.DataFrame:
+def effect_sizes(rz: pd.DataFrame, min_group: int = 20, n_boot: int = 2000, seed: int = 42) -> pd.DataFrame:
     """Horny vs. spodny stvrtok X (po odstraneni rytmu): rozdiel priemerov Y + 95 % bootstrap interval."""
     rng = np.random.default_rng(seed)
     rows = []
@@ -602,33 +622,41 @@ def coverage(uni: pd.DataFrame, tz: str):
         if tail > 12:
             gaps.append({"zdroj": src, "od": (idx.max() + pd.Timedelta(hours=1)).tz_convert(tz),
                          "do": end.tz_convert(tz), "hodin": int(tail), "koniec": True})
-    return pd.DataFrame(rows).fillna(0).T, pd.DataFrame(gaps)
+    g = pd.DataFrame(gaps)
+    if not g.empty:
+        g["koniec"] = g["koniec"].fillna(False).astype(bool) if "koniec" in g else False
+    return pd.DataFrame(rows).fillna(0).T, g
 
 
 # --------------------------------------------------------------------------- grafy
-def _lookup(res: pd.DataFrame, rho_col: str, q_col: str) -> dict:
+def _lookup(res: pd.DataFrame, rho_col: str, q_col: str, n_col: str = "n_rytmus") -> dict:
     d = {}
     for r in res.itertuples(index=False):
-        v = (getattr(r, rho_col), getattr(r, q_col))
+        v = (getattr(r, rho_col), getattr(r, q_col), getattr(r, n_col))
         d[(r.a, r.b)] = v
         d[(r.b, r.a)] = v
     return d
 
 
-def plot_heat(res, rows_cols, col_cols, rho_col, q_col, title, path) -> bool:
+def plot_heat(res, rows_cols, col_cols, rho_col, q_col, n_col, min_n, title, path) -> bool:
     if res.empty:
         return False
-    rows_cols = [c for c in rows_cols if any((c, o) in _lookup(res, rho_col, q_col) for o in col_cols)]
-    col_cols = [c for c in col_cols if any((r, c) in _lookup(res, rho_col, q_col) for r in rows_cols)]
+    lk = _lookup(res, rho_col, q_col, n_col)
+    rows_cols = [c for c in rows_cols if any((c, o) in lk for o in col_cols)]
+    col_cols = [c for c in col_cols if any((r, c) in lk for r in rows_cols)]
     if not rows_cols or not col_cols:
         return False
-    lk = _lookup(res, rho_col, q_col)
     M = np.full((len(rows_cols), len(col_cols)), np.nan)
     Q = np.full_like(M, np.nan)
+    LOW = np.zeros_like(M, dtype=bool)
     for i, r in enumerate(rows_cols):
         for j, c in enumerate(col_cols):
             if (r, c) in lk:
-                M[i, j], Q[i, j] = lk[(r, c)]
+                rho, q, n = lk[(r, c)]
+                if n < min_n:  # malo spolocnych hodin: bunka sa nefarbi
+                    LOW[i, j] = not np.isnan(rho)
+                else:
+                    M[i, j], Q[i, j] = rho, q
     if np.isnan(M).all():
         return False
     fig, ax = plt.subplots(figsize=(2.2 + 0.85 * len(col_cols), 1.8 + 0.5 * len(rows_cols)))
@@ -637,11 +665,13 @@ def plot_heat(res, rows_cols, col_cols, rho_col, q_col, title, path) -> bool:
     ax.set_yticks(range(len(rows_cols)), [SHORT[c] for c in rows_cols], fontsize=9)
     for i in range(M.shape[0]):
         for j in range(M.shape[1]):
-            if not np.isnan(M[i, j]):
+            if LOW[i, j]:
+                ax.text(j, i, f"n < {min_n}", ha="center", va="center", fontsize=6.5, color="#888888")
+            elif not np.isnan(M[i, j]):
                 star = "*" if (not np.isnan(Q[i, j]) and Q[i, j] < 0.05) else ""
                 ax.text(j, i, f"{M[i, j]:.2f}{star}", ha="center", va="center", fontsize=8,
                         color="white" if abs(M[i, j]) > 0.6 else "black")
-    ax.set_title(title + "\n* = q < 0,05 po oprave na viacnásobné testovanie", fontsize=10)
+    ax.set_title(title + f"\n* = q < 0,05 po oprave na viacnásobné testovanie; „n < {min_n}“ = málo spoločných hodín", fontsize=10)
     fig.colorbar(im, ax=ax, shrink=0.8, label="Spearmanovo ρ")
     fig.tight_layout()
     fig.savefig(path, dpi=150)
@@ -735,7 +765,7 @@ def plot_grid_map(uni: pd.DataFrame, rz: pd.DataFrame, spat: pd.DataFrame, path:
         ax.set_yticks(range(3), ["juh", "stred", "sever"])
         ax.set_title(title, fontsize=9)
         fig.colorbar(im, ax=ax, shrink=0.75)
-    fig.suptitle("Doprava v Bratislave: 9 bodov mriežky (po odstránení denného rytmu)", fontsize=10)
+    fig.suptitle("Doprava v Bratislave: 9 bodov mriežky (po odstránení denného rytmu a týždenného trendu)", fontsize=10)
     fig.tight_layout()
     fig.savefig(path, dpi=130)
     plt.close(fig)
@@ -763,7 +793,11 @@ def plot_train_day(td: pd.DataFrame, path: Path) -> bool:
 
 # --------------------------------------------------------------------------- texty
 def fmt(x, nd=2):
-    return "–" if x is None or pd.isna(x) else f"{x:.{nd}f}".replace(".", ",")
+    if x is None or pd.isna(x):
+        return "–"
+    if abs(x) < 0.5 * 10 ** (-nd):
+        x = 0.0
+    return f"{x:.{nd}f}".replace(".", ",")
 
 
 def findings(uni, eff, tdc, cov_hours, weather_status) -> list:
@@ -771,16 +805,25 @@ def findings(uni, eff, tdc, cov_hours, weather_status) -> list:
     if not eff.empty:
         for r in eff.itertuples():
             ci = f"[{fmt(r.ci_dolna)}; {fmt(r.ci_horna)}]"
-            txt = (f"Keď je „{SHORT[r.x]}“ vyššie než obvykle (horný štvrtok oproti spodnému, po odstránení denného "
-                   f"rytmu), „{SHORT[r.y]}“ je v priemere o {fmt(r.rozdiel)} {r.jednotka_y} {'vyššie' if r.rozdiel >= 0 else 'nižšie'} "
-                   f"(95 % interval {ci}, n = {r.n_hore} / {r.n_dole}).")
+            txt = (f"V hodinách, keď je „{SHORT[r.x]}“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú "
+                   f"hodinu dňa, typ dňa a týždeň), je „{SHORT[r.y]}“ v priemere o {fmt(abs(r.rozdiel))} {r.jednotka_y} "
+                   f"{'vyššie' if r.rozdiel >= 0 else 'nižšie'} (95 % interval {ci}, n = {r.n_hore} / {r.n_dole} hodín).")
             L.append(("**Preukázateľné:** " if r.preukazne else "Nepreukázané: ") + txt)
+    occ_hourly = (not eff.empty) and bool(((eff["x"] == "occ_mean") & eff["preukazne"]).any())
     if tdc is not None and not tdc.empty:
         r = tdc[(tdc["skupina"] == "všetky dni") & (tdc["meskanie"] == "delay_max")]
         if len(r) and not pd.isna(r.iloc[0]["rho"]):
             r = r.iloc[0]
             L.append(f"Vlak × deň (n = {int(r.n_vlak_den)}): obsadenosť pred odchodom a najväčšie meškanie vlaku majú "
                      f"Spearmanovo ρ = {fmt(r.rho)} (p = {fmt(r.p, 3)}).")
+        w = tdc[(tdc["skupina"].str.startswith("v rámci")) & (tdc["meskanie"] == "delay_final")]
+        if len(w) and not pd.isna(w.iloc[0]["rho"]):
+            w = w.iloc[0]
+            L.append(f"Vlak × deň, v rámci toho istého vlaku (n = {int(w.n_vlak_den)}): keď je vlak plnší než jeho obvyklá "
+                     f"obsadenosť, meškanie v cieli má ρ = {fmt(w.rho)} (p = {fmt(w.p, 3)}).")
+            if occ_hourly and not pd.isna(w.p) and w.p > 0.05:
+                L.append("Pozor: hodinový vzťah obsadenosti a meškania vlakov z grafov zrejme vyplýva zo zloženia vlakov "
+                         "(niektoré vlaky sú stále plnšie aj presnejšie); v rámci toho istého vlaku zmizne.")
     L.append(f"Hodín, kde sú naraz vlaky, obsadenosť aj doprava: {cov_hours}. Počasie: {weather_status}.")
     return L
 
@@ -809,7 +852,7 @@ def write_outputs(out, uni, res, lags, eff, weekly, spat, td, tdc, cov, gaps, lo
         L += ["### Medzery v zbere dát (viac ako 12 hodín)", "", "| Zdroj | od | do | hodín | poznámka |", "|---|---|---|---|---|"]
         for g in gaps.sort_values("hodin", ascending=False).head(14).itertuples():
             note = ""
-            if getattr(g, "koniec", False) and g.hodin > 48:
+            if bool(getattr(g, "koniec", False)) and g.hodin > 48:
                 note = "dáta končia – skontroluj, či zberač beží a výsledky sa ukladajú do repozitára"
             L.append(f"| {SOURCE_NAMES[g.zdroj]} | {g.od:%Y-%m-%d %H:%M} | {g.do:%Y-%m-%d %H:%M} | {g.hodin} | {note} |")
         L.append("")
@@ -818,15 +861,16 @@ def write_outputs(out, uni, res, lags, eff, weekly, spat, td, tdc, cov, gaps, lo
 
     # --- najsilnejsie vztahy
     L += ["## Najsilnejšie vzťahy medzi zdrojmi", "",
-          f"Zoradené podľa |ρ| **po odstránení denného rytmu** (hodnota mínus priemer pre danú hodinu a typ dňa – "
-          f"pracovný/víkend/sviatok). Zobrazené sú dvojice s aspoň {args.min_n_report} spoločnými hodinami. "
+          f"Zoradené podľa |ρ| **po odstránení denného rytmu a týždenného trendu** (hodnota mínus priemer pre danú hodinu "
+          f"a typ dňa – pracovný/víkend/sviatok – a mínus priemer príslušného týždňa; to vyradí pomalé zmeny, napr. "
+          f"dlhodobé uzávierky). Zobrazené sú dvojice s aspoň {args.min_n_report} spoločnými hodinami. "
           "Stĺpec „bez počasia“ navyše odstraňuje lineárny vplyv zrážok, vetra, teploty a snehu.", ""]
     if res.empty:
         L.append("_Žiadne dvojice._")
     else:
         t = res[(res["n_rytmus"] >= args.min_n_report) & res["rho_rytmus"].notna()].copy()
         t = t.reindex(t["rho_rytmus"].abs().sort_values(ascending=False).index).head(18)
-        L += ["| A | B | n | ρ surové | ρ bez rytmu | q | ρ bez počasia | q |", "|---|---|---|---|---|---|---|---|"]
+        L += ["| A | B | n | ρ surové | ρ bez rytmu a trendu | q | ρ bez počasia | q |", "|---|---|---|---|---|---|---|---|"]
         for r in t.itertuples():
             L.append(f"| {SHORT[r.a]} | {SHORT[r.b]} | {r.n_rytmus} | {fmt(r.rho_surove)} | {fmt(r.rho_rytmus)} | "
                      f"{fmt(r.q_rytmus, 3)} | {fmt(r.rho_pocasie)} | {fmt(r.q_pocasie, 3)} |")
@@ -838,7 +882,7 @@ def write_outputs(out, uni, res, lags, eff, weekly, spat, td, tdc, cov, gaps, lo
 
     # --- efekty
     L += ["", "## Veľkosť efektu", "",
-          "Rozdiel priemeru Y medzi hodinami s najvyšším a najnižším štvrtkom X (po odstránení denného rytmu), "
+          "Rozdiel priemeru Y medzi hodinami s najvyššou a najnižšou štvrtinou X (po odstránení denného rytmu a týždenného trendu), "
           "s 95 % bootstrap intervalom.", ""]
     if eff.empty:
         L.append("_Nedostatok spoločných hodín._")
@@ -849,12 +893,14 @@ def write_outputs(out, uni, res, lags, eff, weekly, spat, td, tdc, cov, gaps, lo
                      f"{r.n_hore} / {r.n_dole} | {'áno' if r.preukazne else 'nie'} |")
 
     # --- stabilita
-    L += ["", "## Stabilita v čase", "", "Spearmanovo ρ po týždňoch (po odstránení rytmu; týždne s aspoň 24 hodinami).", ""]
+    L += ["", "## Stabilita v čase", "", "Spearmanovo ρ po týždňoch (po odstránení denného rytmu a týždenného trendu; týždne s aspoň 24 hodinami).", ""]
     if weekly.empty:
         L.append("_Nedostatok dát._")
     else:
         L += ["| X | Y | týždňov | medián ρ | rozsah ρ | týždne s kladným ρ |", "|---|---|---|---|---|---|"]
         for (x, y), g in weekly.groupby(["x", "y"], sort=False):
+            if len(g) < 3:
+                continue
             L.append(f"| {SHORT[x]} | {SHORT[y]} | {len(g)} | {fmt(g.rho.median())} | "
                      f"{fmt(g.rho.min())} až {fmt(g.rho.max())} | {int((g.rho > 0).sum())} z {len(g)} |")
 
@@ -870,18 +916,19 @@ def write_outputs(out, uni, res, lags, eff, weekly, spat, td, tdc, cov, gaps, lo
 
     # --- lag
     L += ["", "## Oneskorené vzťahy (lag)", "",
-          "Kladný lag = hodnota X spred *lag* hodín sa porovnáva s Y teraz. Zobrazený je lag s najväčším |ρ| (bez rytmu).", "",
-          "| X predchádza | Y nasleduje | lag [h] | n | ρ bez rytmu | ρ surové |", "|---|---|---|---|---|---|"]
+          "Kladný lag = hodnota X spred *lag* hodín sa porovnáva s Y teraz. Zobrazený je lag s najväčším |ρ| (bez rytmu a trendu).", "",
+          "| X predchádza | Y nasleduje | lag [h] | n | ρ bez rytmu a trendu | ρ surové | spoľahlivosť |", "|---|---|---|---|---|---|---|"]
     for (x, y), g in lags.groupby(["x_predchadza", "y_nasleduje"], sort=False):
         g = g.dropna(subset=["rho_rytmus"])
         if g.empty:
-            L.append(f"| {SHORT[x]} | {SHORT[y]} | málo dát | | | |")
+            L.append(f"| {SHORT[x]} | {SHORT[y]} | málo dát | | | | |")
             continue
         b = g.loc[g["rho_rytmus"].abs().idxmax()]
-        L.append(f"| {SHORT[x]} | {SHORT[y]} | {int(b.lag_hodin)} | {int(b.n_rytmus)} | {fmt(b.rho_rytmus)} | {fmt(b.rho_surove)} |")
+        rel = "nízka (n < 100)" if b.n_rytmus < args.min_n_report else "bežná"
+        L.append(f"| {SHORT[x]} | {SHORT[y]} | {int(b.lag_hodin)} | {int(b.n_rytmus)} | {fmt(b.rho_rytmus)} | {fmt(b.rho_surove)} | {rel} |")
 
     L += ["", "## Na čo si dať pozor", "",
-          "- Korelácia nie je príčinnosť; spoločný vplyv majú hodina dňa, deň v týždni, sviatky a počasie. Prvé tri sú v „bez rytmu“ odstránené, počasie v „bez počasia“.",
+          "- Korelácia nie je príčinnosť; spoločný vplyv majú hodina dňa, deň v týždni, sviatky a počasie. Hodina dňa, typ dňa a týždenný trend sú odstránené v „bez rytmu a trendu“, počasie v „bez počasia“.",
           "- Pri veľa porovnaniach vzniknú niektoré silné vzťahy náhodou, preto sú uvedené q-hodnoty (Benjamini–Hochberg).",
           "- Meškania vlakov sú len vzorka vlakov sledovaných zberačom. Hodinové mediány ovplyvňuje, ktoré vlaky sa práve sledovali; preto sú aj samostatné rady pre diaľkové, regionálne a bratislavské pozorovania a pre vlaky z grafov obsadenosti.",
           "- Obsadenosť je odvodená: kapacita vozňa = najväčší počet voľných miest, aký sa kedy videl; ide o stav rezervácií v čase zberu pre budúci odchod.",
@@ -945,13 +992,13 @@ def main() -> int:
     train_rows = [c for c in TRAIN_COLS if c in uni]
     other_cols = [c for c in TRAFFIC_COLS + MHD_COLS + WEATHER_COLS if c in uni]
     made = {
-        "korelacie_vlaky.png": plot_heat(res, train_rows, other_cols, "rho_rytmus", "q_rytmus",
-                                         "Vlaky vs. doprava, MHD a počasie (bez denného rytmu)", out / "korelacie_vlaky.png"),
-        "korelacie_vlaky_surove.png": plot_heat(res, train_rows, other_cols, "rho_surove", "q_surove",
+        "korelacie_vlaky.png": plot_heat(res, train_rows, other_cols, "rho_rytmus", "q_rytmus", "n_rytmus", args.min_n_report,
+                                         "Vlaky vs. doprava, MHD a počasie (bez denného rytmu a týždenného trendu)", out / "korelacie_vlaky.png"),
+        "korelacie_vlaky_surove.png": plot_heat(res, train_rows, other_cols, "rho_surove", "q_surove", "n_surove", args.min_n_report,
                                                 "Vlaky vs. doprava, MHD a počasie (surové)", out / "korelacie_vlaky_surove.png"),
         "korelacie_pocasie.png": plot_heat(res, [c for c in TRAFFIC_COLS + MHD_COLS if c in uni],
-                                           [c for c in WEATHER_COLS if c in uni], "rho_rytmus", "q_rytmus",
-                                           "Doprava a MHD vs. počasie (bez denného rytmu)", out / "korelacie_pocasie.png"),
+                                           [c for c in WEATHER_COLS if c in uni], "rho_rytmus", "q_rytmus", "n_rytmus", args.min_n_report,
+                                           "Doprava a MHD vs. počasie (bez denného rytmu a týždenného trendu)", out / "korelacie_pocasie.png"),
         "typicky_den.png": plot_typical_day(uni, out / "typicky_den.png"),
         "pokrytie.png": plot_coverage(cov, out / "pokrytie.png"),
         "casove_rady.png": plot_timeseries(uni, out / "casove_rady.png"),
@@ -961,6 +1008,9 @@ def main() -> int:
     for name, ok in made.items():
         if not ok and (out / name).exists():
             (out / name).unlink()  # zastarany graf, ktory sa teraz neda vytvorit
+    for old in ["korelacie_bez_periodicity.png", "korelacie_surove.png"]:  # subory z prvej verzie
+        if (out / old).exists():
+            (out / old).unlink()
 
     cov_hours, days = write_outputs(out, uni, res, lags, eff, weekly, spat, td, tdc, cov, gaps, log, args.tz, args,
                                     weather_status)
