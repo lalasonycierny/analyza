@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-12-08 17:03",
+  "generated_utc": "2026-12-09 19:19",
   "data_from_utc": "2026-10-20 00:00:00+00:00",
-  "data_to_utc": "2026-12-08 23:00:00+00:00",
-  "hours_total": 1200,
-  "days": 51,
-  "hours_with_trains_occupancy_traffic": 418,
+  "data_to_utc": "2026-12-09 23:00:00+00:00",
+  "hours_total": 1224,
+  "days": 52,
+  "hours_with_trains_occupancy_traffic": 421,
   "weather": "Open-Meteo (archív + predpoveď)",
   "charts": [
     "korelacie_vlaky.png",
