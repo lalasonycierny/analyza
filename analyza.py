@@ -53,6 +53,21 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy import stats  # noqa: E402
 
+# Jednotny vzhlad grafov (ladí s docs/index.html): citelne pismo, jemna mriezka,
+# bez horneho/praveho ramu. Pozadie zostava biele, aby grafy sedeli aj v tmavom rezime stranky.
+plt.rcParams.update({
+    "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white",
+    "font.size": 10, "axes.titlesize": 11, "axes.titleweight": "bold",
+    "axes.labelsize": 10, "xtick.labelsize": 9, "ytick.labelsize": 9,
+    "axes.edgecolor": "#b6c2cf", "axes.labelcolor": "#17202b",
+    "text.color": "#17202b", "xtick.color": "#3c4a59", "ytick.color": "#3c4a59",
+    "axes.grid": True, "grid.color": "#d7dfea", "grid.linewidth": 0.6, "grid.alpha": 0.8,
+    "axes.spines.top": False, "axes.spines.right": False,
+    "legend.frameon": True, "legend.facecolor": "white", "legend.edgecolor": "#d7dfea",
+})
+COLOR_WORKDAY = "#2563eb"   # pracovny den
+COLOR_OFFDAY = "#dc2626"    # vikend / sviatok
+
 GH_USER = "lalasonycierny"
 REPOS = ["idos-meskanie", "idos-grafy", "ba-livetraffic", "mhd-stats"]
 LAT, LON = 48.1486, 17.1077  # Bratislava
@@ -661,6 +676,7 @@ def plot_heat(res, rows_cols, col_cols, rho_col, q_col, n_col, min_n, title, pat
         return False
     fig, ax = plt.subplots(figsize=(2.2 + 0.85 * len(col_cols), 1.8 + 0.5 * len(rows_cols)))
     im = ax.imshow(M, cmap="RdBu_r", vmin=-1, vmax=1, aspect="auto")
+    ax.grid(False)
     ax.set_xticks(range(len(col_cols)), [SHORT[c] for c in col_cols], rotation=55, ha="right", fontsize=9)
     ax.set_yticks(range(len(rows_cols)), [SHORT[c] for c in rows_cols], fontsize=9)
     for i in range(M.shape[0]):
@@ -674,7 +690,7 @@ def plot_heat(res, rows_cols, col_cols, rho_col, q_col, n_col, min_n, title, pat
     ax.set_title(title + f"\n* = q < 0,05 po oprave na viacnásobné testovanie; „n < {min_n}“ = málo spoločných hodín", fontsize=10)
     fig.colorbar(im, ax=ax, shrink=0.8, label="Spearmanovo ρ")
     fig.tight_layout()
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     return True
 
@@ -688,19 +704,20 @@ def plot_typical_day(uni: pd.DataFrame, path: Path) -> bool:
     nrow = int(np.ceil(len(metrics) / ncol))
     fig, axes = plt.subplots(nrow, ncol, figsize=(12, 2.8 * nrow), squeeze=False)
     for ax, c in zip(axes.flat, metrics):
-        for off, lab, col in [(0, "pracovný deň", "#1f77b4"), (1, "víkend / sviatok", "#d62728")]:
+        for off, lab, col in [(0, "pracovný deň", COLOR_WORKDAY), (1, "víkend / sviatok", COLOR_OFFDAY)]:
             m = uni[uni["is_off"] == off].groupby("hod")[c].mean()
             if m.notna().any():
-                ax.plot(m.index, m.values, "o-", ms=3, lw=1.4, label=lab, color=col)
+                ax.plot(m.index, m.values, "o-", ms=3, lw=1.6, label=lab, color=col)
+                ax.fill_between(m.index, m.values, alpha=0.08, color=col)
         ax.set_title(LABELS[c], fontsize=9)
         ax.set_xlabel("hodina dňa (miestny čas)", fontsize=8)
-        ax.grid(alpha=0.3)
+        ax.grid(axis="y")
     for ax in list(axes.flat)[len(metrics):]:
         ax.axis("off")
     axes.flat[0].legend(fontsize=8)
     fig.suptitle("Typický deň: priemer podľa hodiny", fontsize=11)
     fig.tight_layout()
-    fig.savefig(path, dpi=130)
+    fig.savefig(path, dpi=140, bbox_inches="tight")
     plt.close(fig)
     return True
 
@@ -710,13 +727,14 @@ def plot_coverage(cov: pd.DataFrame, path: Path) -> bool:
         return False
     fig, ax = plt.subplots(figsize=(12, 0.7 * len(cov) + 1.5))
     im = ax.imshow(cov.values, aspect="auto", cmap="Greens", vmin=0, vmax=24)
+    ax.grid(False)
     ax.set_yticks(range(len(cov)), [SOURCE_NAMES.get(i, i) for i in cov.index], fontsize=9)
     step = max(1, cov.shape[1] // 12)
     ax.set_xticks(range(0, cov.shape[1], step), [str(d)[5:] for d in cov.columns[::step]], rotation=45, fontsize=8)
     ax.set_title("Pokrytie dát: hodiny s dátami za deň (0–24)", fontsize=10)
     fig.colorbar(im, ax=ax, shrink=0.8, label="hodín")
     fig.tight_layout()
-    fig.savefig(path, dpi=130)
+    fig.savefig(path, dpi=140, bbox_inches="tight")
     plt.close(fig)
     return True
 
@@ -732,10 +750,10 @@ def plot_timeseries(uni: pd.DataFrame, path: Path) -> bool:
     for ax, c in zip(axes, cols):
         ax.plot(x, uni[c].values, ".-", lw=0.7, ms=2.5)
         ax.set_ylabel(SHORT[c], fontsize=8)
-        ax.grid(alpha=0.3)
+        ax.grid(axis="y")
     fig.suptitle("Hodinové rady (čas v UTC)", fontsize=10)
     fig.tight_layout()
-    fig.savefig(path, dpi=130)
+    fig.savefig(path, dpi=140, bbox_inches="tight")
     plt.close(fig)
     return True
 
@@ -757,6 +775,7 @@ def plot_grid_map(uni: pd.DataFrame, rz: pd.DataFrame, spat: pd.DataFrame, path:
             M[r, c] = v
         im = ax.imshow(M, origin="lower", cmap=cmap, vmin=None if lim is None else lim[0],
                        vmax=None if lim is None else lim[1])
+        ax.grid(False)
         for r in range(3):
             for c in range(3):
                 if not np.isnan(M[r, c]):
@@ -767,7 +786,7 @@ def plot_grid_map(uni: pd.DataFrame, rz: pd.DataFrame, spat: pd.DataFrame, path:
         fig.colorbar(im, ax=ax, shrink=0.75)
     fig.suptitle("Doprava v Bratislave: 9 bodov mriežky (po odstránení denného rytmu a týždenného trendu)", fontsize=10)
     fig.tight_layout()
-    fig.savefig(path, dpi=130)
+    fig.savefig(path, dpi=140, bbox_inches="tight")
     plt.close(fig)
     return True
 
@@ -777,16 +796,16 @@ def plot_train_day(td: pd.DataFrame, path: Path) -> bool:
     if len(s) < 10:
         return False
     fig, ax = plt.subplots(figsize=(7.5, 5))
-    for off, lab, col in [(0, "pracovný deň", "#1f77b4"), (1, "víkend / sviatok", "#d62728")]:
+    for off, lab, col in [(0, "pracovný deň", COLOR_WORKDAY), (1, "víkend / sviatok", COLOR_OFFDAY)]:
         g = s[s["is_off"] == off]
         ax.scatter(g["occ_last"], g["delay_max"].clip(upper=240), s=18, alpha=0.6, label=lab, color=col)
     ax.set_xlabel("obsadenosť vozňov krátko pred odchodom [%]")
     ax.set_ylabel("najväčšie meškanie vlaku v ten deň [min, max 240]")
     ax.set_title(f"Vlak × deň: obsadenosť vs. meškanie (n = {len(s)})", fontsize=10)
-    ax.grid(alpha=0.3)
+    ax.grid(axis="y")
     ax.legend()
     fig.tight_layout()
-    fig.savefig(path, dpi=130)
+    fig.savefig(path, dpi=140, bbox_inches="tight")
     plt.close(fig)
     return True
 
