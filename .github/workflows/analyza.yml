@@ -22,6 +22,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-analyza-pandas-numpy-scipy-matplotlib
+          restore-keys: |
+            ${{ runner.os }}-pip-analyza-pandas-numpy-scipy-
 
       - name: Instalacia kniznic
         run: pip install pandas numpy scipy matplotlib
