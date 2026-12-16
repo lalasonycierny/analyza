@@ -1,9 +1,9 @@
 {
-  "generated_utc": "2026-12-14 23:12",
+  "generated_utc": "2026-12-16 01:28",
   "data_from_utc": "2026-10-20 00:00:00+00:00",
-  "data_to_utc": "2026-12-14 23:00:00+00:00",
-  "hours_total": 1344,
-  "days": 57,
+  "data_to_utc": "2026-12-16 23:00:00+00:00",
+  "hours_total": 1392,
+  "days": 59,
   "hours_with_trains_occupancy_traffic": 426,
   "weather": "Open-Meteo (archív + predpoveď)",
   "charts": [
