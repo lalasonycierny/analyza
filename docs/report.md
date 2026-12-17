@@ -2,18 +2,18 @@
 
 ## Zistenia
 
-- Nepreukázané: V hodinách, keď je „čas prejazdu ÷ voľný“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „meškanie vlakov (medián)“ v priemere o 0,57 min vyššie (95 % interval [-1,85; 2,96], n = 117 / 117 hodín).
-- Nepreukázané: V hodinách, keď je „čas prejazdu ÷ voľný“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „meškanie v Bratislave“ v priemere o 0,50 min nižšie (95 % interval [-5,49; 4,55], n = 77 / 78 hodín).
-- Nepreukázané: V hodinách, keď je „pomalé body mesta“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „vlaky s meškaním ≥15 min“ v priemere o 0,62 p. b. vyššie (95 % interval [-1,44; 2,52], n = 120 / 121 hodín).
-- **Preukázateľné:** V hodinách, keď je „obsadenosť vozňov“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „vlaky trate BA–KE/VR“ v priemere o 3,60 min nižšie (95 % interval [-5,52; -1,56], n = 230 / 230 hodín).
-- Nepreukázané: V hodinách, keď je „zrážky“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „čas prejazdu ÷ voľný“ v priemere o 0,00 × vyššie (95 % interval [0,00; 0,01], n = 161 / 160 hodín).
-- **Preukázateľné:** V hodinách, keď je „zrážky“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „meškanie vlakov (medián)“ v priemere o 2,66 min nižšie (95 % interval [-4,84; -0,44], n = 245 / 249 hodín).
-- **Preukázateľné:** V hodinách, keď je „nárazy vetra“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „meškanie vlakov (medián)“ v priemere o 3,59 min vyššie (95 % interval [1,58; 5,66], n = 244 / 244 hodín).
-- Nepreukázané: V hodinách, keď je „sneženie“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „čas prejazdu ÷ voľný“ v priemere o 0,00 × vyššie (95 % interval [0,00; 0,01], n = 231 / 174 hodín).
-- Vlak × deň (n = 806): obsadenosť pred odchodom a najväčšie meškanie vlaku majú Spearmanovo ρ = -0,09 (p = 0,013).
-- Vlak × deň, v rámci toho istého vlaku (n = 520): keď je vlak plnší než jeho obvyklá obsadenosť, meškanie v cieli má ρ = -0,05 (p = 0,274).
+- Nepreukázané: V hodinách, keď je „čas prejazdu ÷ voľný“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „meškanie vlakov (medián)“ v priemere o 0,62 min vyššie (95 % interval [-1,66; 3,01], n = 119 / 119 hodín).
+- Nepreukázané: V hodinách, keď je „čas prejazdu ÷ voľný“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „meškanie v Bratislave“ v priemere o 0,09 min nižšie (95 % interval [-4,76; 5,03], n = 77 / 78 hodín).
+- Nepreukázané: V hodinách, keď je „pomalé body mesta“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „vlaky s meškaním ≥15 min“ v priemere o 0,54 p. b. vyššie (95 % interval [-1,44; 2,39], n = 118 / 122 hodín).
+- **Preukázateľné:** V hodinách, keď je „obsadenosť vozňov“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „vlaky trate BA–KE/VR“ v priemere o 3,72 min nižšie (95 % interval [-5,66; -1,87], n = 231 / 231 hodín).
+- Nepreukázané: V hodinách, keď je „zrážky“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „čas prejazdu ÷ voľný“ v priemere o 0,00 × vyššie (95 % interval [0,00; 0,01], n = 161 / 165 hodín).
+- **Preukázateľné:** V hodinách, keď je „zrážky“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „meškanie vlakov (medián)“ v priemere o 2,63 min nižšie (95 % interval [-4,81; -0,57], n = 246 / 247 hodín).
+- **Preukázateľné:** V hodinách, keď je „nárazy vetra“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „meškanie vlakov (medián)“ v priemere o 3,54 min vyššie (95 % interval [1,63; 5,80], n = 246 / 245 hodín).
+- Nepreukázané: V hodinách, keď je „sneženie“ vo svojej hornej štvrtine (oproti dolnej, vzhľadom na obvyklú hodinu dňa, typ dňa a týždeň), je „čas prejazdu ÷ voľný“ v priemere o 0,00 × vyššie (95 % interval [0,00; 0,01], n = 225 / 174 hodín).
+- Vlak × deň (n = 819): obsadenosť pred odchodom a najväčšie meškanie vlaku majú Spearmanovo ρ = -0,09 (p = 0,011).
+- Vlak × deň, v rámci toho istého vlaku (n = 525): keď je vlak plnší než jeho obvyklá obsadenosť, meškanie v cieli má ρ = -0,05 (p = 0,277).
 - Pozor: hodinový vzťah obsadenosti a meškania vlakov z grafov zrejme vyplýva zo zloženia vlakov (niektoré vlaky sú stále plnšie aj presnejšie); v rámci toho istého vlaku zmizne.
-- Hodín, kde sú naraz vlaky, obsadenosť aj doprava: 426. Počasie: Open-Meteo (archív + predpoveď).
+- Hodín, kde sú naraz vlaky, obsadenosť aj doprava: 427. Počasie: Open-Meteo (archív + predpoveď).
 
 _Interval, ktorý neobsahuje nulu, znamená preukázateľný rozdiel; inak sa o vzťahu nedá povedať nič spoľahlivé. Ide o prieskumné zistenia, nie o príčinnosť._
 
@@ -21,23 +21,23 @@ _Interval, ktorý neobsahuje nulu, znamená preukázateľný rozdiel; inak sa o 
 
 | Zdroj | od | do | hodín s dátami |
 |---|---|---|---|
-| Vlaky – meškania | 2026-10-23 08:00 | 2026-12-14 12:00 | 975 |
-| Vlaky – obsadenosť | 2026-10-20 13:00 | 2026-12-16 16:00 | 1173 |
-| Doprava BA | 2026-10-25 17:00 | 2026-12-16 08:00 | 638 |
+| Vlaky – meškania | 2026-10-23 08:00 | 2026-12-17 12:00 | 980 |
+| Vlaky – obsadenosť | 2026-10-20 13:00 | 2026-12-17 12:00 | 1193 |
+| Doprava BA | 2026-10-25 17:00 | 2026-12-17 08:00 | 641 |
 | MHD BA | 2026-10-25 05:00 | 2026-10-27 20:00 | 51 |
-| Počasie BA | 2026-10-20 02:00 | 2026-12-17 00:00 | 1392 |
+| Počasie BA | 2026-10-20 02:00 | 2026-12-18 00:00 | 1416 |
 
-Hodín, kde sú naraz vlaky (meškania), obsadenosť aj doprava: **426**.
+Hodín, kde sú naraz vlaky (meškania), obsadenosť aj doprava: **427**.
 
 ### Medzery v zbere dát (viac ako 12 hodín)
 
 | Zdroj | od | do | hodín | poznámka |
 |---|---|---|---|---|
-| MHD BA | 2026-10-27 21:00 | 2026-12-17 00:00 | 1204 | dáta končia – skontroluj, či zberač beží a výsledky sa ukladajú do repozitára |
+| MHD BA | 2026-10-27 21:00 | 2026-12-18 00:00 | 1228 | dáta končia – skontroluj, či zberač beží a výsledky sa ukladajú do repozitára |
 | Vlaky – meškania | 2026-10-28 08:00 | 2026-11-03 09:00 | 145 |  |
+| Vlaky – meškania | 2026-12-14 13:00 | 2026-12-17 08:00 | 67 |  |
 | Vlaky – obsadenosť | 2026-11-22 14:00 | 2026-11-25 08:00 | 66 |  |
 | Vlaky – meškania | 2026-11-22 14:00 | 2026-11-25 08:00 | 66 |  |
-| Vlaky – meškania | 2026-12-14 13:00 | 2026-12-17 00:00 | 60 | dáta končia – skontroluj, či zberač beží a výsledky sa ukladajú do repozitára |
 | Vlaky – obsadenosť | 2026-12-06 06:00 | 2026-12-07 09:00 | 27 |  |
 | Vlaky – meškania | 2026-12-06 06:00 | 2026-12-07 09:00 | 27 |  |
 | Doprava BA | 2026-12-02 15:00 | 2026-12-03 17:00 | 26 |  |
@@ -45,21 +45,21 @@ Hodín, kde sú naraz vlaky (meškania), obsadenosť aj doprava: **426**.
 | Doprava BA | 2026-12-14 18:00 | 2026-12-15 15:00 | 21 |  |
 | Doprava BA | 2026-12-01 17:00 | 2026-12-02 14:00 | 21 |  |
 | Doprava BA | 2026-12-11 13:00 | 2026-12-12 06:00 | 17 |  |
-| Doprava BA | 2026-12-16 09:00 | 2026-12-17 00:00 | 16 |  |
+| Doprava BA | 2026-12-17 09:00 | 2026-12-18 00:00 | 16 |  |
 | Doprava BA | 2026-12-15 16:00 | 2026-12-16 08:00 | 16 |  |
 
 ## Čistenie dát
 
-- meškania: riadkov v súbore: 157606
-- meškania: agregované riadky (vyhodené): 29480
-- meškania: riadky, kde sa pôvodné Meskanie_Minuty líšilo od textu (opravené): 22815
+- meškania: riadkov v súbore: 158276
+- meškania: agregované riadky (vyhodené): 29630
+- meškania: riadky, kde sa pôvodné Meskanie_Minuty líšilo od textu (opravené): 22885
 - meškania: riadky vyhodené pre zmenu času (DST): 80
-- meškania: použité riadky: 128046
-- obsadenosť: riadkov v súbore: 109899
+- meškania: použité riadky: 128566
+- obsadenosť: riadkov v súbore: 112028
 - obsadenosť: riadky vyhodené pre zmenu času (DST): 77
-- obsadenosť: použité riadky: 95785
-- doprava: riadkov flow.csv: 5859
-- doprava: riadkov incidents.csv: 22857
+- obsadenosť: použité riadky: 97628
+- doprava: riadkov flow.csv: 5886
+- doprava: riadkov incidents.csv: 22999
 - MHD: riadkov v daily_hour.csv: 51
 - MHD: riadky vyhodené pre zmenu času (DST): 0
 - počasie: Open-Meteo (archív + predpoveď)
@@ -70,24 +70,24 @@ Zoradené podľa |ρ| **po odstránení denného rytmu a týždenného trendu** 
 
 | A | B | n | ρ surové | ρ bez rytmu a trendu | q | ρ bez počasia | q |
 |---|---|---|---|---|---|---|---|
-| uzavreté pruhy | teplota | 638 | -0,52 | -0,31 | 0,000 | – | – |
-| obsadenosť vozňov | uzavreté cesty | 564 | 0,06 | 0,24 | 0,000 | 0,24 | 0,000 |
-| počet kolón | zrážky | 638 | 0,07 | 0,23 | 0,000 | – | – |
-| zdržanie z incidentov | zrážky | 638 | 0,07 | 0,22 | 0,000 | – | – |
-| počet kolón | zrážky za 3 h | 638 | 0,08 | 0,22 | 0,000 | – | – |
-| regionálne vlaky | sneženie | 791 | -0,03 | -0,22 | 0,000 | – | – |
-| zdržanie z kolón | zrážky | 638 | 0,06 | 0,22 | 0,000 | – | – |
-| dĺžka kolón | zrážky | 638 | 0,08 | 0,21 | 0,000 | – | – |
-| zdržanie z incidentov | zrážky za 3 h | 638 | 0,07 | 0,20 | 0,000 | – | – |
-| zdržanie z kolón | zrážky za 3 h | 638 | 0,07 | 0,20 | 0,000 | – | – |
-| dĺžka kolón | zrážky za 3 h | 638 | 0,09 | 0,19 | 0,000 | – | – |
-| diaľkové vlaky | zdržanie z incidentov | 470 | -0,06 | 0,18 | 0,001 | 0,16 | 0,005 |
-| regionálne vlaky | vozne ≥80 % obsadené | 735 | -0,14 | -0,17 | 0,000 | -0,17 | 0,000 |
-| diaľkové vlaky | zdržanie z kolón | 470 | -0,09 | 0,17 | 0,002 | 0,15 | 0,010 |
-| vlaky trate BA–KE/VR | zdržanie z incidentov | 470 | 0,20 | 0,16 | 0,003 | 0,14 | 0,016 |
-| obsadenosť vozňov | teplota | 1173 | 0,15 | 0,16 | 0,000 | – | – |
-| vlaky trate BA–KE/VR | zdržanie z kolón | 470 | 0,16 | 0,16 | 0,005 | 0,13 | 0,025 |
-| uzavreté pruhy | nárazy vetra | 638 | -0,09 | -0,16 | 0,001 | – | – |
+| uzavreté pruhy | teplota | 641 | -0,52 | -0,31 | 0,000 | – | – |
+| obsadenosť vozňov | uzavreté cesty | 567 | 0,06 | 0,24 | 0,000 | 0,24 | 0,000 |
+| počet kolón | zrážky | 641 | 0,07 | 0,24 | 0,000 | – | – |
+| zdržanie z incidentov | zrážky | 641 | 0,07 | 0,23 | 0,000 | – | – |
+| zdržanie z kolón | zrážky | 641 | 0,06 | 0,23 | 0,000 | – | – |
+| počet kolón | zrážky za 3 h | 641 | 0,08 | 0,22 | 0,000 | – | – |
+| dĺžka kolón | zrážky | 641 | 0,08 | 0,22 | 0,000 | – | – |
+| regionálne vlaky | sneženie | 796 | -0,02 | -0,22 | 0,000 | – | – |
+| zdržanie z incidentov | zrážky za 3 h | 641 | 0,08 | 0,21 | 0,000 | – | – |
+| zdržanie z kolón | zrážky za 3 h | 641 | 0,08 | 0,20 | 0,000 | – | – |
+| dĺžka kolón | zrážky za 3 h | 641 | 0,09 | 0,19 | 0,000 | – | – |
+| diaľkové vlaky | zdržanie z incidentov | 471 | -0,06 | 0,18 | 0,001 | 0,16 | 0,004 |
+| diaľkové vlaky | zdržanie z kolón | 471 | -0,09 | 0,17 | 0,002 | 0,15 | 0,008 |
+| regionálne vlaky | vozne ≥80 % obsadené | 740 | -0,13 | -0,17 | 0,000 | -0,17 | 0,000 |
+| obsadenosť vozňov | nárazy vetra | 1193 | 0,19 | 0,17 | 0,000 | – | – |
+| vlaky trate BA–KE/VR | zdržanie z incidentov | 471 | 0,20 | 0,17 | 0,003 | 0,14 | 0,016 |
+| uzavreté pruhy | nárazy vetra | 641 | -0,10 | -0,16 | 0,001 | – | – |
+| vlaky trate BA–KE/VR | zdržanie z kolón | 471 | 0,16 | 0,16 | 0,005 | 0,13 | 0,026 |
 
 Dvojice s menej než 100 spoločnými hodinami (92 dvojíc, zdroje: Doprava BA, MHD BA, Počasie BA, Vlaky – meškania, Vlaky – obsadenosť) nie sú v tabuľke; nájdeš ich v `korelacie.csv`.
 
@@ -97,14 +97,14 @@ Rozdiel priemeru Y medzi hodinami s najvyššou a najnižšou štvrtinou X (po o
 
 | X | Y | rozdiel | 95 % interval | n hore / dole | preukázateľné |
 |---|---|---|---|---|---|
-| čas prejazdu ÷ voľný | meškanie vlakov (medián) | 0,57 min | [-1,85; 2,96] | 117 / 117 | nie |
-| čas prejazdu ÷ voľný | meškanie v Bratislave | -0,50 min | [-5,49; 4,55] | 77 / 78 | nie |
-| pomalé body mesta | vlaky s meškaním ≥15 min | 0,62 p. b. | [-1,44; 2,52] | 120 / 121 | nie |
-| obsadenosť vozňov | vlaky trate BA–KE/VR | -3,60 min | [-5,52; -1,56] | 230 / 230 | áno |
-| zrážky | čas prejazdu ÷ voľný | 0,00 × | [0,00; 0,01] | 161 / 160 | nie |
-| zrážky | meškanie vlakov (medián) | -2,66 min | [-4,84; -0,44] | 245 / 249 | áno |
-| nárazy vetra | meškanie vlakov (medián) | 3,59 min | [1,58; 5,66] | 244 / 244 | áno |
-| sneženie | čas prejazdu ÷ voľný | 0,00 × | [0,00; 0,01] | 231 / 174 | nie |
+| čas prejazdu ÷ voľný | meškanie vlakov (medián) | 0,62 min | [-1,66; 3,01] | 119 / 119 | nie |
+| čas prejazdu ÷ voľný | meškanie v Bratislave | -0,09 min | [-4,76; 5,03] | 77 / 78 | nie |
+| pomalé body mesta | vlaky s meškaním ≥15 min | 0,54 p. b. | [-1,44; 2,39] | 118 / 122 | nie |
+| obsadenosť vozňov | vlaky trate BA–KE/VR | -3,72 min | [-5,66; -1,87] | 231 / 231 | áno |
+| zrážky | čas prejazdu ÷ voľný | 0,00 × | [0,00; 0,01] | 161 / 165 | nie |
+| zrážky | meškanie vlakov (medián) | -2,63 min | [-4,81; -0,57] | 246 / 247 | áno |
+| nárazy vetra | meškanie vlakov (medián) | 3,54 min | [1,63; 5,80] | 246 / 245 | áno |
+| sneženie | čas prejazdu ÷ voľný | 0,00 × | [0,00; 0,01] | 225 / 174 | nie |
 
 ## Stabilita v čase
 
@@ -113,28 +113,28 @@ Spearmanovo ρ po týždňoch (po odstránení denného rytmu a týždenného tr
 | X | Y | týždňov | medián ρ | rozsah ρ | týždne s kladným ρ |
 |---|---|---|---|---|---|
 | čas prejazdu ÷ voľný | meškanie vlakov (medián) | 4 | 0,02 | -0,09 až 0,07 | 2 z 4 |
-| čas prejazdu ÷ voľný | meškanie v Bratislave | 4 | -0,06 | -0,43 až 0,09 | 2 z 4 |
+| čas prejazdu ÷ voľný | meškanie v Bratislave | 4 | -0,06 | -0,43 až 0,06 | 2 z 4 |
 | pomalé body mesta | vlaky s meškaním ≥15 min | 4 | 0,05 | -0,01 až 0,09 | 3 z 4 |
 | obsadenosť vozňov | vlaky trate BA–KE/VR | 8 | -0,17 | -0,29 až 0,35 | 3 z 8 |
-| zrážky | čas prejazdu ÷ voľný | 4 | -0,02 | -0,04 až 0,12 | 1 z 4 |
-| zrážky | meškanie vlakov (medián) | 8 | 0,09 | -0,24 až 0,32 | 5 z 8 |
-| nárazy vetra | meškanie vlakov (medián) | 8 | 0,12 | -0,30 až 0,56 | 6 z 8 |
-| sneženie | čas prejazdu ÷ voľný | 4 | 0,08 | -0,02 až 0,15 | 3 z 4 |
+| zrážky | čas prejazdu ÷ voľný | 4 | -0,02 | -0,03 až 0,11 | 1 z 4 |
+| zrážky | meškanie vlakov (medián) | 8 | 0,09 | -0,23 až 0,33 | 5 z 8 |
+| nárazy vetra | meškanie vlakov (medián) | 8 | 0,13 | -0,30 až 0,56 | 6 z 8 |
+| sneženie | čas prejazdu ÷ voľný | 4 | 0,08 | -0,01 až 0,16 | 3 z 4 |
 
 ## Vlak × deň: obsadenosť a meškanie podľa čísla vlaku
 
-Spojenie podľa čísla vlaku a dňa: 806 dvojíc vlak × deň, 32 vlakov.
+Spojenie podľa čísla vlaku a dňa: 819 dvojíc vlak × deň, 32 vlakov.
 
 | Skupina | Meškanie | n | ρ | p |
 |---|---|---|---|---|
-| v rámci toho istého vlaku (odchýlka od jeho priemeru) | najväčšie | 806 | -0,03 | 0,420 |
-| v rámci toho istého vlaku (odchýlka od jeho priemeru) | v cieli | 520 | -0,05 | 0,274 |
-| všetky dni | najväčšie | 806 | -0,09 | 0,013 |
-| všetky dni | v cieli | 520 | -0,17 | 0,000 |
-| pracovné dni | najväčšie | 597 | -0,08 | 0,063 |
-| pracovné dni | v cieli | 393 | -0,20 | 0,000 |
-| víkendy a sviatky | najväčšie | 209 | -0,09 | 0,179 |
-| víkendy a sviatky | v cieli | 127 | -0,02 | 0,800 |
+| v rámci toho istého vlaku (odchýlka od jeho priemeru) | najväčšie | 819 | -0,03 | 0,350 |
+| v rámci toho istého vlaku (odchýlka od jeho priemeru) | v cieli | 525 | -0,05 | 0,277 |
+| všetky dni | najväčšie | 819 | -0,09 | 0,011 |
+| všetky dni | v cieli | 525 | -0,17 | 0,000 |
+| pracovné dni | najväčšie | 610 | -0,08 | 0,055 |
+| pracovné dni | v cieli | 398 | -0,20 | 0,000 |
+| víkendy a sviatky | najväčšie | 209 | -0,09 | 0,182 |
+| víkendy a sviatky | v cieli | 127 | -0,02 | 0,808 |
 
 ## Oneskorené vzťahy (lag)
 
@@ -142,15 +142,15 @@ Kladný lag = hodnota X spred *lag* hodín sa porovnáva s Y teraz. Zobrazený j
 
 | X predchádza | Y nasleduje | lag [h] | n | ρ bez rytmu a trendu | ρ surové | spoľahlivosť |
 |---|---|---|---|---|---|---|
-| čas prejazdu ÷ voľný | meškanie vlakov (medián) | 0 | 468 | -0,03 | -0,16 | bežná |
-| čas prejazdu ÷ voľný | meškanie v Bratislave | -2 | 307 | 0,07 | 0,26 | bežná |
-| pomalé body mesta | vlaky s meškaním ≥15 min | 3 | 466 | 0,06 | 0,37 | bežná |
+| čas prejazdu ÷ voľný | meškanie vlakov (medián) | 0 | 469 | -0,03 | -0,16 | bežná |
+| čas prejazdu ÷ voľný | meškanie v Bratislave | -2 | 307 | 0,06 | 0,26 | bežná |
+| pomalé body mesta | vlaky s meškaním ≥15 min | 3 | 467 | 0,06 | 0,37 | bežná |
 | zdržanie z kolón | meškanie vlakov (medián) | -3 | 469 | 0,18 | -0,22 | bežná |
-| obsadenosť vozňov | vlaky trate BA–KE/VR | 3 | 903 | -0,17 | -0,02 | bežná |
-| čas prejazdu ÷ voľný | meškanie MHD | 1 | 36 | -0,22 | -0,13 | nízka (n < 100) |
+| obsadenosť vozňov | vlaky trate BA–KE/VR | 3 | 908 | -0,17 | -0,02 | bežná |
+| čas prejazdu ÷ voľný | meškanie MHD | 1 | 36 | -0,21 | -0,13 | nízka (n < 100) |
 | meškanie MHD | meškanie vlakov (medián) | -2 | 45 | 0,50 | 0,37 | nízka (n < 100) |
-| zrážky | čas prejazdu ÷ voľný | -2 | 638 | 0,08 | 0,05 | bežná |
-| zrážky | meškanie vlakov (medián) | 0 | 975 | -0,06 | -0,03 | bežná |
+| zrážky | čas prejazdu ÷ voľný | -2 | 641 | 0,09 | 0,05 | bežná |
+| zrážky | meškanie vlakov (medián) | 0 | 980 | -0,05 | -0,04 | bežná |
 
 ## Na čo si dať pozor
 
